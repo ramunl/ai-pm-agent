@@ -809,3 +809,17 @@ def test_older_metadata_defaults_to_feature_and_persists(tmp_path):
     assert after["items"][0]["type"] == "feature"
     assert after["items"][0]["id"] == item_id
     assert '"type":"feature"' in (tmp_path / "projects/app/todo.md").read_text()
+
+
+def test_feature_handoff_survives_predecessor_deletion(tmp_path):
+    state = seed(
+        tmp_path,
+        "Project brief: Repo constraints\nFeature brief [Routing]: One engine\nFeature handoff [Routing]: PR 12 merged\n- [x] old [Feature: Routing]\n- [ ] next [Feature: Routing]\n- [ ] other",
+    )
+    old, following, other = state["items"]
+    assert other["planning_context"] == "Project brief: Repo constraints"
+    state = task_model.mutate(
+        tmp_path, "app", "delete", {"revision": state["revision"], "id": old["id"]}
+    )
+    assert state["items"][0] == following
+    assert "PR 12 merged" in following["planning_context"]
