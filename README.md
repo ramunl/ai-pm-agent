@@ -248,3 +248,19 @@ Set GitHub Actions secrets `DEPLOY_WEBHOOK_URL` to
 `https://<deploy-host>/hooks/ai-pm-agent-update` and `DEPLOY_WEBHOOK_TOKEN` to
 the matching server token. The workflow sends the token as a bearer header;
 credentials in URLs, HTTP, redirects, and HTTP errors fail the job.
+
+### Shared planning context for todos
+
+Store a project brief and named feature briefs in the project's `todo.md`.
+Assign a todo using the feature selector in the dashboard or a trailing
+`[Feature: Routing]` before the PM metadata. The PM bridge returns the
+original editable task text and its planning context separately.
+
+    Project brief: Preserve manual route selections across restarts.
+    Feature brief [Routing]: Validate the shared strategy per affected group.
+    Feature handoff [Routing]: PR 12 merged. Live rollout checks remain open.
+
+Project notes apply to every todo in this list. Feature notes apply only to
+members. Update the handoff when new evidence is available. These notes
+survive task completion and deletion. They are planning input, not a deployment
+receipt or authorization to start dependent work.
